@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CineWorld — discover Bollywood, Korean and Chinese dramas, entertainment news and reviews.">
+<title>CineWorld — Discover Your Next Story</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#1a2230;--text:#f4f6fb;--muted:#a8b0c0;--accent:#e7b65c;--line:#283142}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Arial,Helvetica,sans-serif}
+header{border-bottom:1px solid var(--line);background:#0d1119;position:sticky;top:0;z-index:2}
+nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-size:25px;font-weight:800;letter-spacing:.5px}.logo span{color:var(--accent)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}nav a:hover{color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:28px 22px}
+.hero{padding:64px 34px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 85% 15%,#49341d 0,transparent 36%),linear-gradient(135deg,#182131,#10141d)}
+.eyebrow{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:14px 0;max-width:680px}
+.hero p{color:var(--muted);max-width:610px;margin:0 0 24px}
+.search{display:flex;gap:9px;max-width:560px}.search input{flex:1;min-width:0;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#090d14;color:white;font-size:15px}.search button,.chip{border:0;border-radius:10px;background:var(--accent);color:#17120a;font-weight:bold;padding:12px 17px;cursor:pointer}
+.ad{margin:24px 0;padding:17px;border:1px dashed #3a465a;border-radius:12px;text-align:center;color:#7f899a;font-size:12px;letter-spacing:1px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 16px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.chip{background:var(--panel2);color:var(--muted);border:1px solid var(--line);padding:8px 14px}.chip.active,.chip:hover{background:var(--accent);color:#17120a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}.art{height:145px;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,#28374d,#171c2a)}.card:nth-child(3n+2) .art{background:linear-gradient(135deg,#493329,#20202a)}.card:nth-child(3n) .art{background:linear-gradient(135deg,#24413e,#18212a)}
+.cardbody{padding:17px}.tag{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:bold}.card h3{margin:7px 0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.empty{display:none;color:var(--muted);padding:20px}
+footer{border-top:1px solid var(--line);margin-top:55px;padding:28px 22px;color:var(--muted);text-align:center;font-size:13px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}nav a{margin-left:8px}.hero{padding:43px 22px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}nav{padding:14px}.logo{font-size:21px}nav a{font-size:12px}.hero{padding:36px 19px}.search{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">CINE<span>WORLD</span></div><div><a href="#discover">Discover</a><a href="#about">About</a></div></nav></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Your entertainment destination</div>
+<h1>Discover your next favourite story.</h1>
+<p>Explore the world of Bollywood, Korean dramas and Chinese dramas. Find stories, recommendations and entertainment reviews — all in one place.</p>
+<div class="search"><input id="search" type="search" placeholder="Search movies, dramas or reviews..." aria-label="Search content"><button onclick="filterCards()">Search</button></div>
+</section>
+<div class="ad">ADVERTISEMENT SPACE</div>
+<section id="discover">
+<div class="section-head"><h2>Explore CineWorld</h2><p>Stories worth discovering</p></div>
+<div class="filters">
+<button class="chip active" data-filter="all" onclick="setFilter('all',this)">All</button>
+<button class="chip" data-filter="bollywood" onclick="setFilter('bollywood',this)">Bollywood</button>
+<button class="chip" data-filter="k-drama" onclick="setFilter('k-drama',this)">K-Drama</button>
+<button class="chip" data-filter="c-drama" onclick="setFilter('c-drama',this)">C-Drama</button>
+<button class="chip" data-filter="reviews" onclick="setFilter('reviews',this)">Reviews</button>
+</div>
+<div class="grid" id="cards">
+<article class="card" data-category="bollywood"><div class="art">🎬</div><div class="cardbody"><div class="tag">Bollywood</div><h3>Bollywood Stories to Watch</h3><p>Discover memorable films, fresh releases and stories from Indian cinema.</p></div></article>
+<article class="card" data-category="k-drama"><div class="art">🌙</div><div class="cardbody"><div class="tag">K-Drama</div><h3>K-Drama Discoveries</h3><p>Explore Korean drama recommendations across romance, mystery and more.</p></div></article>
+<article class="card" data-category="c-drama"><div class="art">🏮</div><div class="cardbody"><div class="tag">C-Drama</div><h3>Chinese Drama Picks</h3><p>Find captivating Chinese dramas and stories to add to your watchlist.</p></div></article>
+<article class="card" data-category="reviews"><div class="art">⭐</div><div class="cardbody"><div class="tag">Reviews</div><h3>What Makes a Great Story?</h3><p>Thoughts on characters, storytelling, pacing and unforgettable scenes.</p></div></article>
+<article class="card" data-category="bollywood"><div class="art">🍿</div><div class="cardbody"><div class="tag">Bollywood</div><h3>Weekend Movie Ideas</h3><p>A starting point for choosing your next movie night.</p></div></article>
+<article class="card" data-category="k-drama"><div class="art">💫</div><div class="cardbody"><div class="tag">K-Drama</div><h3>Drama Genres Explained</h3><p>From suspense to heartfelt romance, explore different drama styles.</p></div></article>
+</div><p class="empty" id="empty">No matching stories found. Try another search.</p>
+</section>
+<div class="ad">ADVERTISEMENT SPACE</div>
+<section id="about"><div class="section-head"><h2>About CineWorld</h2></div><p style="color:var(--muted);max-width:760px">CineWorld is an entertainment discovery website for fans of films and television dramas around the world. We publish original recommendations, commentary and reviews. CineWorld does not host or provide unauthorized copies of copyrighted movies or shows.</p></section>
+</main>
+<footer>© 2026 CineWorld. All rights reserved. · <a href="mailto:hello@cineworld.example" style="color:var(--accent)">Contact</a></footer>
+<script>
+let current='all';
+function setFilter(category,button){current=category;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));button.classList.add('active');filterCards()}
+function filterCards(){const q=document.getElementById('search').value.toLowerCase();let shown=0;document.querySelectorAll('.card').forEach(card=>{const ok=(current==='all'||card.dataset.category===current)&&card.innerText.toLowerCase().includes(q);card.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
+document.getElementById('search').addEventListener('keydown',e=>{if(e.key==='Enter')filterCards()});
+</script>
+</body></html>
